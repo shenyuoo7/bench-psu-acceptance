@@ -1,0 +1,37 @@
+{
+  "module": "DEMO-DCP405",
+  "channel": 1,
+  "dmm_calibration_id": "SYNTH-DMM",
+  "acceptance": {
+    "max_abs_error_v": 0.01
+  },
+  "stages": [
+    {
+      "name": "baseline",
+      "dmm_v": 4.999,
+      "replies": {
+        "INST:NSEL?": "1",
+        "VOLT?": "5.000",
+        "MEAS?": "4.998",
+        "OUTP?": "1",
+        "CURR:PROT:TRIP?": "0"
+      }
+    },
+    {
+      "name": "trip",
+      "replies": {
+        "INST:NSEL?": "1",
+        "OUTP?": "0",
+        "CURR:PROT:TRIP?": "1"
+      }
+    },
+    {
+      "name": "recovered",
+      "replies": {
+        "INST:NSEL?": "1",
+        "OUTP?": "1",
+        "CURR:PROT:TRIP?": "0"
+      }
+    }
+  ]
+}
