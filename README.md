@@ -2,25 +2,20 @@
 
 面向 DCP405 通道验收，结合 SCPI 响应、万用表参考读数和过流动作记录，分别判断电压精度与保护动作。报告保留两路误差和失败阶段，供测试人员按通道复测。
 
-**[查看核心源码 · `bb3_acceptance.py`](bb3_acceptance.py)**
+## 系统源码
 
-[test_portfolio.py](test_portfolio.py) · [demo.json](demo.json)
+系统采用 [modular-psu](https://github.com/eez-open/modular-psu/tree/c3d30a6210cdd23bfa65dfc6d33a673687253be2) 的源码快照，点击下列目录或文件即可查看实现。
 
-## 快速运行
+- [主控板设计](mcu)
+- [电源输出模块](dcp405)
+- [背板设计](bp3c)
+- [装配与测试资料](docs)
 
-在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+[原工程构建与运行说明](README.upstream.md)
 
-```sh
-python bb3_acceptance.py demo.json
-python -B -m unittest discover -s . -v
-```
+## 本仓库扩展
 
-## 验证范围
+**[查看核心源码 · `bb3_acceptance.py`](project-extensions/bench-psu-acceptance/bb3_acceptance.py)**
 
-合成样例以 4.999 V 为参考，设定 5.000 V、读回 4.998 V，两项误差均为 1 mV。正常样例跳闸后关闭输出、恢复后开启，误开样例被检出。
+[扩展说明、输入样例及运行步骤](project-extensions/bench-psu-acceptance/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/bench-psu-acceptance`。
 
-[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
-
-## 接口与来源
-
-接口或数据格式参考 modular-psu。[来源与对应版本](UPSTREAM.md)
