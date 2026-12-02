@@ -1,8 +1,26 @@
-# EEZ BB3 可编程电源出厂校准与负载验收
+# EEZ BB3 可编程电源精度与过流保护验收系统
 
-电源模块生产与维修工位要决定哪块板可放行。只看面板读数，会漏掉设定值与端口实测偏差，以及负载变化引发的瞬态故障。
+面向 DCP405 通道验收，结合 SCPI 响应、万用表参考读数和过流动作记录，分别判断电压精度与保护动作。报告保留两路误差和失败阶段，供测试人员按通道复测。
 
-[代码、样例和运行方式](portfolio/README.md)
+**[查看核心源码 · `bb3_acceptance.py`](bb3_acceptance.py)**
 
-原工程 https://github.com/eez-open/modular-psu ，对应提交为 `c3d30a6210cdd23bfa65dfc6d33a673687253be2`。
-需要原工程接口的用例，请检出此版本，将本仓库的 portfolio 目录放在其根目录，再按项目说明运行。
+[test_portfolio.py](test_portfolio.py) · [demo.json](demo.json)
+
+## 快速运行
+
+在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+
+```sh
+python bb3_acceptance.py demo.json
+python -B -m unittest discover -s . -v
+```
+
+## 验证范围
+
+合成样例以 4.999 V 为参考，设定 5.000 V、读回 4.998 V，两项误差均为 1 mV。正常样例跳闸后关闭输出、恢复后开启，误开样例被检出。
+
+[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+
+## 接口与来源
+
+接口或数据格式参考 modular-psu。[来源与对应版本](UPSTREAM.md)

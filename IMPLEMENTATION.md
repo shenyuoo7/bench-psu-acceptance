@@ -7,13 +7,13 @@ The sample follows the response encoding in the [upstream BB3 SCPI examples](htt
 ## Replay
 
 ```text
-python -B portfolio/bb3_acceptance.py portfolio/demo.json
+python -B bb3_acceptance.py demo.json
 ```
 
 ## Regression checks
 
 ```text
-python -B -m unittest discover -s portfolio -v
+python -B -m unittest discover -s . -v
 ```
 
 Requires Python 3.10 or newer and its standard library. Run from the repository root. Exit codes are 0 for accepted evidence, 1 for a reported issue, and 2 for invalid or incomplete input.
