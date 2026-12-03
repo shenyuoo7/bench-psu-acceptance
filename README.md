@@ -18,8 +18,4 @@ python -B -m unittest discover -s . -v
 
 - [查看核心源码 · bb3_acceptance.py](project-extensions/bench-psu-acceptance/bb3_acceptance.py)
 - [主控板设计](mcu) · [电源输出模块](dcp405) · [背板设计](bp3c) · [装配与测试资料](docs)
-- [接口、输入格式与示例](project-extensions/bench-psu-acceptance/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-EEZ BB3 提供模块化电源硬件设计。 [EEZ BB3 固定版本](https://github.com/eez-open/modular-psu/tree/c3d30a6210cdd23bfa65dfc6d33a673687253be2) · [构建文档](README.upstream.md) · [许可说明](LICENSE.TXT)
+- [接口、输入格式与示例](project-extensions/bench-psu-acceptance/IMPLEMENTATION.md) · [EEZ BB3 硬件文档](README.upstream.md)
